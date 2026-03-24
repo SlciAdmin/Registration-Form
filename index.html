@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="form-header">
+            <i class="fas fa-user-tie"></i>
+            <h2>Company Registration</h2>
+            <p>Fill in your details to get started</p>
+        </div>
+        
+        <form id="registrationForm">
+            <!-- Personal & Company Details -->
+            <fieldset class="form-section">
+                <legend><i class="fas fa-building"></i> Company Information</legend>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="companyName"><i class="fas fa-industry"></i> Company Name <span class="required">*</span></label>
+                        <input type="text" id="companyName" name="companyName" required placeholder="ABC Corporation">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companySize"><i class="fas fa-users"></i> Company Size <span class="required">*</span></label>
+                        <select id="companySize" name="companySize" required>
+                            <option value="" disabled selected>Select company size</option>
+                            <option value="1 to 10">1 to 10 employees</option>
+                            <option value="11 to 50">11 to 50 employees</option>
+                            <option value="51 to 100">51 to 100 employees</option>
+                            <option value="101 to 150">101 to 150 employees</option>
+                            <option value="151 to 200">151 to 200 employees</option>
+                            <option value="200 to 300">200 to 300 employees</option>
+                            <option value="301 to 500">301 to 500 employees</option>
+                            <option value="500+">500+ employees</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mobile"><i class="fas fa-phone"></i> Mobile <span class="required">*</span></label>
+                        <input type="tel" id="mobile" name="mobile" required placeholder="+1 234 567 8900" pattern="[+0-9\s\-]{10,}">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="john@company.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city"><i class="fas fa-city"></i> City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" required placeholder="New York">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="session"><i class="fas fa-calendar-alt"></i> Feedback</label>
+                    <input type="text" id="session" name="session" placeholder="">
+                </div>
+            </fieldset>
+
+            <!-- Association Session Question -->
+            <fieldset class="form-section">
+                <legend><i class="fas fa-question-circle"></i> Association Details</legend>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-handshake"></i> Does your association conduct sessions?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="associationSession" value="Yes" onchange="handleAssociationToggle()">
+                            <span class="radio-custom"></span>
+                            Yes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="associationSession" value="No" checked onchange="handleAssociationToggle()">
+                            <span class="radio-custom"></span>
+                            No
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Friend/Family Suggestion Section (NEW) -->
+            <fieldset class="form-section">
+                <legend><i class="fas fa-user-friends"></i> Refer a Friend</legend>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-bullhorn"></i> Would you like to suggest this session to a friend/family member?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="suggestToFriend" value="Yes" onchange="toggleFriendSection()">
+                            <span class="radio-custom"></span>
+                            Yes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="suggestToFriend" value="No" checked onchange="toggleFriendSection()">
+                            <span class="radio-custom"></span>
+                            No
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Hidden Friend Details (Animated) -->
+                <div id="friendDetailsSection" class="collapsible-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="friendName"><i class="fas fa-user"></i> Friend's Name</label>
+                            <input type="text" id="friendName" name="friendName" placeholder="Enter name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="friendPhone"><i class="fas fa-phone-alt"></i> Contact Number</label>
+                            <input type="tel" id="friendPhone" name="friendPhone" placeholder="+1 234 567 8900">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="friendAddress"><i class="fas fa-map-marker-alt"></i> Location/Address</label>
+                        <textarea id="friendAddress" name="friendAddress" rows="2" placeholder="City, State or Full Address"></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn">
+                <span class="btn-text">Submit Registration</span>
+                <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i> Processing...</span>
+            </button>
+            
+            <p id="statusMessage" class="status-message"></p>
+        </form>
+        
+        <div class="form-footer">
+            <p><span class="required">*</span> Required fields</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
