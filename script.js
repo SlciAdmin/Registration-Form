@@ -1,4 +1,4 @@
-// script.js - Updated for IST Timestamp + No Submission ID
+// script.js - Updated: Company Size Removed + Email Optional
 
 // Toggle Friend Details Section (Animated)
 function toggleFriendSection() {
@@ -33,18 +33,25 @@ function handleAssociationToggle() {
     console.log("Association session preference changed");
 }
 
-// Form Validation
+// Form Validation - Updated: Email is optional
 function validateForm(formData) {
     const errors = [];
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[+0-9\s\-]{10,}$/;
     
-    if (!emailRegex.test(formData.email)) {
-        errors.push("Please enter a valid email address");
-    }
+    // ✅ Email validation removed (now optional)
+    
     if (!phoneRegex.test(formData.mobile)) {
         errors.push("Please enter a valid phone number");
     }
+    
+    // Only validate email IF provided (optional field)
+    if (formData.email && formData.email.trim() !== "") {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData.email)) {
+            errors.push("Please enter a valid email address");
+        }
+    }
+    
     if (formData.suggestToFriend === "Yes") {
         if (!formData.friendName.trim()) errors.push("Please enter your friend's name");
         if (!formData.friendPhone.trim()) errors.push("Please enter your friend's contact number");
@@ -67,12 +74,13 @@ document.getElementById("registrationForm").addEventListener("submit", async fun
     statusMsg.textContent = "";
     
     try {
+        // ✅ Collect form data (companySize REMOVED)
         const formData = {
             fullName: document.getElementById("fullName").value.trim(),
             companyName: document.getElementById("companyName").value.trim(),
-            companySize: document.getElementById("companySize").value,
+            // companySize: REMOVED ❌
             mobile: document.getElementById("mobile").value.trim(),
-            email: document.getElementById("email").value.trim(),
+            email: document.getElementById("email").value.trim(), // Optional
             city: document.getElementById("city").value.trim(),
             session: document.getElementById("session").value.trim(),
             associationSession: document.querySelector('input[name="associationSession"]:checked')?.value || "No",
@@ -88,7 +96,7 @@ document.getElementById("registrationForm").addEventListener("submit", async fun
         }
         
         // ✅ Your Google Script Web App URL
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzlpxQDUsKiPPsvTnh6063WbQxWq1SjTsDB_MH5lMpg4U2cmwqOTwBIE1dzB5DT5ROYlw/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPwjK6GmRYFF6nv0uHOS142HFD3hQbKqCp2l8aHPEvVc3AFuV_Rz4Afhp0lDtMHBz3TA/exec';
         
         // Send using FormData for better no-cors compatibility
         const formPayload = new FormData();
@@ -132,14 +140,19 @@ function showStatus(message, type) {
 document.addEventListener("DOMContentLoaded", function() {
     toggleFriendSection();
     
-    // Real-time validation feedback
-    document.getElementById("email").addEventListener("blur", function() {
-        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        this.style.borderColor = (this.value && !regex.test(this.value)) ? "#ef4444" : "";
-    });
-    
+    // Real-time validation feedback for mobile (email is optional)
     document.getElementById("mobile").addEventListener("blur", function() {
         const regex = /^[+0-9\s\-]{10,}$/;
         this.style.borderColor = (this.value && !regex.test(this.value)) ? "#ef4444" : "";
+    });
+    
+    // Optional email validation feedback (only if user types something)
+    document.getElementById("email").addEventListener("blur", function() {
+        if (this.value.trim() !== "") {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            this.style.borderColor = !regex.test(this.value) ? "#ef4444" : "#10b981";
+        } else {
+            this.style.borderColor = ""; // Empty optional field = no error
+        }
     });
 });
